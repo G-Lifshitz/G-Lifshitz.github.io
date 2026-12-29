@@ -4,21 +4,21 @@ const room = document.querySelector(".room");
 const hello = document.querySelector(".hello");
 const picture = $("picture"), osd = $("osd"), snow = $("snow"), caption = $("caption");
 
-// Channel 1 is the hello. The rest are read from the guide, so adding a project
+// Channel 0 is the hello, shown without a number. The projects, from 1, are read from the guide, so adding a project
 // to the list in index.html also puts it on the TV.
 const shows = [...document.querySelectorAll(".guide li")];
 const welcome = caption.innerHTML;
 const total = shows.length + 1;
-let channel = 1, turns = 0, tuning, fading;
+let channel = 0, turns = 0, tuning, fading;
 
 shows.forEach((li, i) => {
   const name = li.querySelector("h3").textContent;
   const b = document.createElement("button");
   b.type = "button";
   b.className = "no";
-  b.textContent = i + 2;
-  b.setAttribute("aria-label", `Watch ${name} on channel ${i + 2}`);
-  b.onclick = () => go(i + 2);
+  b.textContent = i + 1;
+  b.setAttribute("aria-label", `Watch ${name} on channel ${i + 1}`);
+  b.onclick = () => go(i + 1);
   li.prepend(b);
 });
 
@@ -48,14 +48,14 @@ async function tune(n) {
   const step = (((n - channel) % total) + total) % total;
   turns += step > total / 2 ? step - total : step;
   $("next").firstChild.style.transform = `rotate(${(turns * 360) / total}deg)`;
-  channel = ((n - 1 + total) % total) + 1;
+  channel = ((n % total) + total) % total;
   const mine = (tuning = Symbol());
-  const li = shows[channel - 2];
+  const li = shows[channel - 1];
   power(true);
   shows.forEach((s) => s.classList.toggle("now", s === li));
   clearTimeout(fading);
   osd.className = "osd" + (li ? " on" : "");
-  osd.textContent = li ? `${channel} ${li.querySelector("h3").textContent}` : "1";
+  osd.textContent = li ? `${channel} ${li.querySelector("h3").textContent}` : "";
 
   if (li) {
     caption.replaceChildren(...["h3", ".line", ".links"].map((s) => li.querySelector(s).cloneNode(true)));
@@ -97,7 +97,7 @@ addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "ArrowRight") flip(1);
   else if (e.key === "ArrowLeft") flip(-1);
-  else if (e.key >= "1" && e.key <= String(total)) tune(+e.key);
+  else if (e.key >= "0" && e.key < String(total)) tune(+e.key);
 });
 
 // Four sips to the bottom, then a refill.
@@ -113,14 +113,14 @@ $("tea").onclick = () => {
 // First the TV comes closer. Then every channel gets a stretch of scrolling of
 // its own, and the guide follows. The dial works at any point.
 const run = $("run"), set = $("set");
-let far, scrolled = 1;
+let far, scrolled = 0;
 
 const near = () => room.clientHeight * 0.7;
 const start = () => near() * 1.15;
 const stretch = () => room.clientHeight * 0.75;
 
 function go(n) {
-  if (!calm.matches) scrollTo(0, run.offsetTop + start() + (n - 2 + 0.3) * stretch());
+  if (!calm.matches) scrollTo(0, run.offsetTop + start() + (n - 1 + 0.3) * stretch());
   else scrollTo(0, 0);
   tune(n);
 }
@@ -131,7 +131,7 @@ function frame() {
   room.style.setProperty("--p", p);
   room.style.setProperty("--z", set.offsetWidth / far);
   if (calm.matches) return;
-  const n = y < start() ? 1 : Math.min(total, 2 + Math.floor((y - start()) / stretch()));
+  const n = y < start() ? 0 : Math.min(shows.length, 1 + Math.floor((y - start()) / stretch()));
   if (n !== scrolled) tune((scrolled = n));
 }
 
