@@ -126,7 +126,7 @@ h1::after { content: ""; position: absolute; inset: 0; background: var(--knots);
 /* ---- the guide ---- */
 main { background: var(--knots), var(--indigo); padding: 88px max(24px, calc((100vw - 1120px) / 2)) 72px; position: relative; border-top: 4px solid #2a0f08; }
 main > h2 { font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -.03em; font-weight: 800; }
-.guide { list-style: none; margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 56px; }
+.guide { list-style: none; margin-top: 44px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
 .guide li { position: relative; padding: 108px 0 34px; border-top: 2px solid #ead9b433; }
 .guide .no { position: absolute; left: 0; top: 24px; width: 60px; height: 52px; font: 40px/1 VT323, monospace; color: var(--mint); background: #0b1512; border-radius: 9px / 11px; box-shadow: 0 0 0 4px #3a3327, 0 0 0 6px #b5a788; margin: 6px 0 0 6px; }
 .guide .no:hover { background: #17402f; }

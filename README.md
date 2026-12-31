@@ -1,6 +1,6 @@
 # g-lifshitz.github.io
 
-My portfolio: an old TV in front of a rug. Scroll in, turn the dial, or press ← → and 1–3.
+My portfolio: an old TV in front of a rug. Scroll in, turn the dial, or press ← → and 1–4.
 
 Plain HTML, CSS and JavaScript, with no build step. To add a project, add an `<li>` to the guide in `index.html`. The TV reads its channels from there.
 
